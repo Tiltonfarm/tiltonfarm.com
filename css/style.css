@@ -158,3 +158,14 @@ table.products input{padding:8px}
 .steps li{margin-bottom:12px}
 .band p a{color:#fff;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
 .band a[x-apple-data-detectors],.band a[href^="tel"]{color:#fff!important;text-decoration:underline!important}
+.book{display:grid;grid-template-columns:minmax(0,340px) 1fr;gap:40px;align-items:start}
+.book-cover{width:100%;height:auto;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.checks{padding-left:1.2em;margin:14px 0}
+.checks li{margin-bottom:6px}
+.book .price{font-size:1.6rem;font-weight:700;color:var(--green);margin:10px 0}
+.buy{display:flex;flex-direction:column;gap:12px;max-width:380px}
+.buy .btn{text-align:center}
+.light-btn{background:#fff;color:var(--green);border:2px solid var(--green)}
+.peek{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:20px 0}
+.peek img{width:100%;height:auto;background:#fff;border:1px solid #ddd;border-radius:8px}
+@media (max-width:720px){.book{grid-template-columns:1fr}.book-cover{max-width:320px;margin:0 auto}}
