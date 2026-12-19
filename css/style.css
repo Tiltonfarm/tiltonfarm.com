@@ -169,3 +169,11 @@ table.products input{padding:8px}
 .peek{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:20px 0}
 .peek img{width:100%;height:auto;background:#fff;border:1px solid #ddd;border-radius:8px}
 @media (max-width:720px){.book{grid-template-columns:1fr}.book-cover{max-width:320px;margin:0 auto}}
+.letter{background:#eef3e9;padding:56px 0;text-align:center}
+.letter .signup{justify-content:center;margin:18px auto 8px}
+.signup{display:flex;flex-wrap:wrap;gap:10px;max-width:520px}
+.signup input{flex:1 1 240px;padding:14px 16px;font-size:1rem;border:2px solid #c9d4c2;border-radius:10px;background:#fff}
+.signup input:focus{outline:none;border-color:var(--green)}
+.signup .btn{flex:0 0 auto;border:0;cursor:pointer}
+.fine{font-size:.85rem;opacity:.75}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
