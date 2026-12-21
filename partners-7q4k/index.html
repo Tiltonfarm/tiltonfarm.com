@@ -29,7 +29,7 @@
     <ul class="ticks">
       <li><b>Not a contract.</b> You are not committing to buy anything. Prices and quantities are estimates.</li>
       <li><b>Samples first.</b> Any purchase depends on you approving our product samples and quality.</li>
-      <li><b>Takes about 5 minutes.</b> Fill in the form, review your letter, then sign and send it.</li>
+      <li><b>Takes about 5 minutes.</b> Fill in the form and press Sign and send. Your letter comes straight to us, and you can save a copy.</li>
     </ul>
     <div class="facts">
       <div class="fact"><b>$9.00 / lb</b><span>Impastata ricotta, 5 lb tub. Heavy-drained, for cannoli and pastry filling</span></div>
@@ -80,7 +80,7 @@
         <div class="field"><label>Date</label><input id="dt" readonly></div>
       </div>
       <p id="err" class="note hidden" role="alert"></p>
-      <button class="btn" type="submit">Review my letter</button>
+      <button class="btn" id="sendBtn" type="submit">Sign and send my letter</button>
     </form>
   </div>
 </section>
@@ -88,9 +88,9 @@
 <section id="out" class="hidden">
   <div class="wrap narrow">
     <div class="no-print" style="margin-bottom:22px">
-      <h2>Your letter is ready</h2>
-      <p>Please do both: <b>save or print it as a PDF</b>, then <b>email it to us</b>. If your email doesn't open automatically, send the PDF to <a href="mailto:sales@tiltonfarm.com">sales@tiltonfarm.com</a>.</p>
-      <div class="actions"><button class="btn" id="printBtn" type="button">Save as PDF / Print</button><a class="btn" id="mailBtn" href="#">Email it to Tilton's</a><button class="btn ghost" id="editBtn" type="button">Make changes</button></div>
+      <h2 id="outTitle">Sending your letter...</h2>
+      <p id="outMsg">One moment while we send your letter to Tilton's Heritage Pastures.</p>
+      <div class="actions"><button class="btn" id="printBtn" type="button">Save a copy as PDF / Print</button><a class="btn ghost" id="mailBtn" href="#">Also email it to us</a><button class="btn ghost" id="editBtn" type="button">Make changes and resend</button></div>
     </div>
     <div class="letter" id="letter"></div>
   </div>
@@ -137,9 +137,22 @@
       'Products:\n'+lines.join('\n')+'\n\nDelivery: '+$('deliv').value+', preferred day: '+($('dday').value||'No preference')+'\n'+
       ($('notes').value.trim()?'Notes: '+$('notes').value.trim()+'\n':'')+
       '\nI agree this letter may be shared with the USDA Farm Service Agency and its lenders. This letter is non-binding.\n\nSigned: '+$('sig').value.trim()+'\nDate: '+today+'\n\n(Signed PDF attached.)';
-    $('mailBtn').href='mailto:sales@tiltonfarm.com?subject='+encodeURIComponent('Letter of Intent - '+$('biz').value.trim())+'&body='+encodeURIComponent(body);
+    $('mailBtn').href='mailto:al.deb@tiltonfarm.com?subject='+encodeURIComponent('Letter of Intent - '+$('biz').value.trim())+'&body='+encodeURIComponent(body);
     ['intro','formsec'].forEach(function(id){$(id).classList.add('hidden')});
     $('out').classList.remove('hidden');window.scrollTo(0,0);
+    $('outTitle').textContent='Sending your letter...';
+    $('outMsg').textContent='One moment while we send your letter to Tilton\'s Heritage Pastures.';
+    var data={_subject:'Letter of Intent - '+$('biz').value.trim(),_template:'box',_replyto:$('email').value.trim(),
+      'Business':$('biz').value.trim(),'Type':$('btype').value,'Contact':$('cname').value.trim()+', '+$('ctitle').value.trim(),
+      'Address':$('addr').value.trim(),'Phone':$('phone').value.trim(),'Email':$('email').value.trim(),
+      'Products':lines.join('\n'),'Delivery':$('deliv').value+', preferred day: '+($('dday').value||'No preference'),
+      'Notes':$('notes').value.trim(),'Agreed to share with USDA FSA':'Yes','Signed':$('sig').value.trim(),'Date':today};
+    fetch('https://formsubmit.co/ajax/al.deb@tiltonfarm.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
+      .then(function(r){return r.json().then(function(j){if(!r.ok||String(j.success)!=='true')throw new Error(j.message||'send failed');})})
+      .then(function(){$('outTitle').textContent='Thank you! Your letter was sent.';
+        $('outMsg').innerHTML='We received your letter of intent and will be in touch. If you\'d like a copy for your records, save it as a PDF below.';})
+      .catch(function(){$('outTitle').textContent='Your letter is ready, but it did not send';
+        $('outMsg').innerHTML='Something blocked the automatic send. Please save it as a PDF and email it to <a href="mailto:al.deb@tiltonfarm.com">al.deb@tiltonfarm.com</a>, or press <b>Also email it to us</b>. You can also call Al at 207-889-2426.';});
   });
   $('printBtn').addEventListener('click',function(){window.print()});
   $('editBtn').addEventListener('click',function(){['intro','formsec'].forEach(function(id){$(id).classList.remove('hidden')});$('out').classList.add('hidden');$('formsec').scrollIntoView()});
