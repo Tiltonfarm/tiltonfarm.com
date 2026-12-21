@@ -98,6 +98,7 @@
 
 <script>
 (function(){
+  var SEND_URL='https://formsubmit.co/ajax/al.deb@tiltonfarm.com';
   var $=function(id){return document.getElementById(id)};
   var today=new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});
   $('dt').value=today;
@@ -147,7 +148,8 @@
       'Address':$('addr').value.trim(),'Phone':$('phone').value.trim(),'Email':$('email').value.trim(),
       'Products':lines.join('\n'),'Delivery':$('deliv').value+', preferred day: '+($('dday').value||'No preference'),
       'Notes':$('notes').value.trim(),'Agreed to share with USDA FSA':'Yes','Signed':$('sig').value.trim(),'Date':today};
-    fetch('https://formsubmit.co/ajax/al.deb@tiltonfarm.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
+    var ctl=new AbortController();setTimeout(function(){ctl.abort()},15000);
+    fetch(SEND_URL,{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
       .then(function(r){return r.json().then(function(j){if(!r.ok||String(j.success)!=='true')throw new Error(j.message||'send failed');})})
       .then(function(){$('outTitle').textContent='Thank you! Your letter was sent.';
         $('outMsg').innerHTML='We received your letter of intent and will be in touch. If you\'d like a copy for your records, save it as a PDF below.';})
