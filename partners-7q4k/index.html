@@ -98,7 +98,7 @@
 
 <script>
 (function(){
-  var SEND_URL='https://formsubmit.co/ajax/al.deb@tiltonfarm.com';
+  var SEND_URL='https://api.web3forms.com/submit',W3KEY='cdeac39e-d4c3-446f-9eed-2f08519fbf9d';
   var $=function(id){return document.getElementById(id)};
   var today=new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});
   $('dt').value=today;
@@ -147,7 +147,7 @@
     $('out').classList.remove('hidden');window.scrollTo(0,0);
     $('outTitle').textContent='Sending your letter...';
     $('outMsg').textContent='One moment while we send your letter to Tilton\'s Heritage Pastures.';
-    var data={_subject:'Letter of Intent - '+$('biz').value.trim(),_template:'box',_replyto:$('email').value.trim(),
+    var data={access_key:W3KEY,subject:'Letter of Intent - '+$('biz').value.trim(),from_name:'Tilton Letter of Intent form',replyto:$('email').value.trim(),botcheck:false,
       'Business':$('biz').value.trim(),'Type':$('btype').value,'Contact':$('cname').value.trim()+', '+$('ctitle').value.trim(),
       'Address':$('addr').value.trim(),'Phone':$('phone').value.trim(),'Email':$('email').value.trim(),
       'Products':lines.join('\n'),'Delivery':$('deliv').value+', preferred day: '+($('dday').value||'No preference'),
