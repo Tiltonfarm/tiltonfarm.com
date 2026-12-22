@@ -102,6 +102,10 @@
   var $=function(id){return document.getElementById(id)};
   var today=new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});
   $('dt').value=today;
+  try{var qs=new URLSearchParams(location.search);
+    ['biz','btype','cname','ctitle','addr','phone','email'].forEach(function(id){var x=qs.get(id);if(x)$(id).value=x.slice(0,200)});
+    if(qs.get('biz')){var h=document.querySelector('#formsec h2');if(h)h.insertAdjacentHTML('afterend','<p class="hint">We filled in the details we already had. Please check them, add your estimated amounts, and sign.</p>')}
+  }catch(e){}
   function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   var prods=[['Impastata ricotta (heavy-drained, for cannoli and pastry filling)','5 lb tub','q1','f1','lb','$9.00 per lb'],
              ['Whipped sheep-milk ricotta spread, sweet or savory','8 oz tub','q2','f2','tubs','$5.60 per tub'],
